@@ -4,15 +4,17 @@ services:
     volumes:
       - ../..:/workspaces:cached
     command: sleep infinity
+    environment:
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-walletpass}
 
   db:
     image: mysql:8.4
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpass}
       MYSQL_DATABASE: wallet
       MYSQL_USER: wallet
-      MYSQL_PASSWORD: walletpass
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-walletpass}
     volumes:
       - mysql-data:/var/lib/mysql
 
