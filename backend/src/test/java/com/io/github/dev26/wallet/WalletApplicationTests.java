@@ -1,4 +1,4 @@
-package com.example.wallet;
+package com.io.github.dev26.wallet;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
