@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auth 測試頁</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; line-height: 1.6; color: #222; }
+  label { display: inline-block; margin: 0 16px 12px 0; }
+  input { font: inherit; padding: 6px 8px; }
+  button { font: inherit; padding: 8px 14px; margin: 0 6px 8px 0; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  th, td { text-align: left; padding: 8px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  td:last-child { word-break: break-all; }
+  .ok { color: #15703a; font-weight: 600; }
+  .fail { color: #b3261e; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Auth 測試頁 (觀察JSESSIONID)</h1>
+
+<label>帳號 <input id="username" value="demo" autocomplete="off"></label>
+<label>密碼 <input id="password" value="demo1234" autocomplete="off"></label>
+
+<div>
+  <button id="me">查自己 /me</button>
+  <button id="login">登入</button>
+  <button id="register">註冊</button>
+  <button id="logout">登出</button>
+  <button id="noCookie">不帶 Cookie 查 /me</button>
+</div>
+
+<p>每按一次，到開發者工具的 Application → Cookies 看 JSESSIONID 有沒有變。</p>
+
+<table>
+  <thead><tr><th>時間</th><th>動作</th><th>狀態碼</th><th>回應內容</th></tr></thead>
+  <tbody id="log"></tbody>
+</table>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  // 送出請求，並把結果加到表格最上面
+  async function send(name, method, path, body, credentials = 'same-origin') {
+    const options = { method, credentials, cache: 'no-store' };
+    if (body) {
+      options.headers = { 'Content-Type': 'application/json' };
+      options.body = JSON.stringify(body);
+    }
+    let status, text;
+    try {
+      const response = await fetch('/api/auth/' + path, options);
+      status = response.status;
+      text = await response.text() || '（沒有內容）';
+    } catch (e) {
+      status = '失敗';
+      text = '連不到伺服器：' + e.message;
+    }
+    const row = $('log').insertRow(0);
+    [new Date().toLocaleTimeString(), name, status, text].forEach(value => {
+      row.insertCell().textContent = value; // 用 textContent，不會把回應當成 HTML 執行
+    });
+    row.cells[2].className = status >= 200 && status < 300 ? 'ok' : 'fail';
+  }
+
+  const form = () => ({ username: $('username').value, password: $('password').value });
+
+  $('me').onclick = () => send('查自己', 'GET', 'me');
+  $('login').onclick = () => send('登入', 'POST', 'login', form());
+  $('register').onclick = () => send('註冊', 'POST', 'register', form());
+  $('logout').onclick = () => send('登出', 'POST', 'logout');
+  $('noCookie').onclick = () => send('不帶 Cookie 查自己', 'GET', 'me', null, 'omit');
+</script>
+</body>
+</html>
