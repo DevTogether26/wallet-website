@@ -2,8 +2,10 @@ package com.io.github.dev26.wallet.account;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.io.github.dev26.wallet.account.model.Account;
 import com.io.github.dev26.wallet.account.model.AccountResponse;
@@ -24,7 +26,7 @@ public class AccountManagementService {
     // 開戶
     public AccountResponse open(Long userId, String name) {
         if (accountRepository.existsByUserIdAndName(userId, name)) {
-            throw new IllegalArgumentException("帳戶名稱已存在");
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "帳戶名稱已存在");
         }
         try {
             Account saved = accountRepository.saveAndFlush(Account.open(userId, name));
