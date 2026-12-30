@@ -45,5 +45,20 @@ public class AccountManagementService {
                 .map(AccountResponse::from)
                 .toList();
     }
+
+    // 修改帳戶名稱
+    public AccountResponse rename(Long userId, Long accountId, String newName) {
+        Account account = accountRepository.findByUserIdAndId(userId, accountId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "帳戶不存在"));
+        if (!account.getUserId().equals(userId)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "沒有權限修改這個帳戶");  // userId: 1 是 SYSTEM
+        }
+        if (accountRepository.existsByUserIdAndName(userId, newName)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "帳戶名稱已存在");
+        }
+        account.setName(newName);
+        Account saved = accountRepository.saveAndFlush(account);
+        return AccountResponse.from(saved);
+    }
 }
 

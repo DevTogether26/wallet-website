@@ -29,3 +29,14 @@ INSERT INTO app_user (id, username, password_hash, created_at) VALUES
     
 INSERT INTO account (id, user_id, name, balance, status, account_type, created_at) VALUES
     (1, 1, 'SYSTEM',     0.00, 'ACTIVE', 'SYSTEM',  NOW(6));
+
+-- test data
+INSERT INTO app_user (id, username, password_hash, created_at) VALUES
+    (2, 'demo',   '$2b$10$LCaFDmXjF1qTxujaxSfmSef6uYIfM/dT4Wti/beK1gt66yP8IuTLe', NOW(6)),
+    (3, 'guest',  '$2b$10$LCaFDmXjF1qTxujaxSfmSef6uYIfM/dT4Wti/beK1gt66yP8IuTLe', NOW(6));
+
+INSERT INTO account (id, user_id, name, balance, status, account_type, created_at) VALUES
+    (2, 2, '活存帳戶',     0.00, 'ACTIVE', 'USER',  NOW(6)),
+    (3, 2, '證券交割戶',  0.00, 'ACTIVE', 'USER',  NOW(6)),
+    (4, 2, '房貸扣款戶',   0.00, 'ACTIVE', 'USER',  NOW(6)),
+    (5, 3, '訪客活存',      0.00, 'ACTIVE', 'USER',  NOW(6));

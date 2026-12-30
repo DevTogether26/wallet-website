@@ -60,6 +60,9 @@ public class Account {
         return account;
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
     
 
     public Long getId() {

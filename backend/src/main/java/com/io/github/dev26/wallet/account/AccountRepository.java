@@ -1,6 +1,7 @@
 package com.io.github.dev26.wallet.account;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -12,4 +13,7 @@ public interface AccountRepository extends JpaRepository<Account, Long> {
 
     // 開戶時檢查此使用者是否已有同名帳戶
     boolean existsByUserIdAndName(Long userId, String name);
+
+    // 查詢某位使用者的某個帳戶
+    Optional<Account> findByUserIdAndId(Long userId, Long id);
 }
