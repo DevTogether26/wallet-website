@@ -35,6 +35,8 @@ username存小寫，
 | POST | `/api/auth/login` | 登入 | 200 | 
 | GET | `/api/auth/me` | 查詢目前登入者 | 200 | 
 | POST | `/api/auth/logout` | 登出 | 204 | 
+| POST | `/api/accounts` | 開戶 | 201 | 
+| GET | `/api/accuonts` | 查詢目前登入者所有帳戶 | 200 | 
 
 ### JSESSIONID
 | action | JSESSIONID | 補充說明 |
