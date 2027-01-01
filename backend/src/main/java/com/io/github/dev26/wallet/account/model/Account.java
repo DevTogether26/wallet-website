@@ -60,6 +60,18 @@ public class Account {
         return account;
     }
 
+    // 扣款與入帳直接算金額是小型模擬，實務上是提出扣款入帳請求給另一個金融系統。
+    // 扣款
+    public void withdraw(BigDecimal amount) {
+        this.balance = this.balance.subtract(amount);
+    }
+
+    // 入帳
+    public void deposit(BigDecimal amount) {
+        this.balance = this.balance.add(amount);
+    }
+
+
     public void setName(String name) {
         this.name = name;
     }
