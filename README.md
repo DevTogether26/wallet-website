@@ -38,6 +38,7 @@ username存小寫，
 | POST | `/api/accounts` | 開戶 | 201 | 
 | GET | `/api/accuonts` | 查詢目前登入者所有帳戶 | 200 | 
 | PATCH | `/api/accounts/{accountId}` | 改名 | 200 |
+| POST | `/api/transfer` | 轉帳 | 201 |
 
 ### JSESSIONID
 | action | JSESSIONID | 補充說明 |
@@ -52,4 +53,6 @@ username存小寫，
 - ✅ 註冊、登入、登出、查詢目前登入者
 - ✅ 開帳戶、查詢帳戶列表
 - ✅ 修改帳戶名稱
-- [ ] 轉帳、交易明細、對帳
+- ✅ 轉帳初步功能
+- [ ] 轉帳併發控制（鎖）
+- [ ] 交易明細、對帳
