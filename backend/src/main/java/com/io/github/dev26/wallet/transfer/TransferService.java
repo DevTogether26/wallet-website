@@ -1,12 +1,13 @@
 package com.io.github.dev26.wallet.transfer;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.io.github.dev26.wallet.account.AccountRepository;
 import com.io.github.dev26.wallet.account.model.Account;
 import com.io.github.dev26.wallet.ledger.LedgerEntryRepository;
 
-import jakarta.transaction.Transactional;
+
 
 @Service
 public class TransferService {
