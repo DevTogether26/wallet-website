@@ -5,7 +5,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.io.github.dev26.wallet.account.AccountRepository;
 import com.io.github.dev26.wallet.account.model.Account;
+import com.io.github.dev26.wallet.account.model.AccountType;
+import com.io.github.dev26.wallet.ledger.EntryDirection;
+import com.io.github.dev26.wallet.ledger.LedgerEntry;
 import com.io.github.dev26.wallet.ledger.LedgerEntryRepository;
+import com.io.github.dev26.wallet.ledger.RefType;
 
 
 
@@ -42,6 +46,30 @@ public class TransferService {
                 request.amount());
 
         transferRepository.save(result);
+
+        RefType refType = (fromAccount.getType()==AccountType.SYSTEM) ? RefType.INITIAL : RefType.TRANSFER;
+
+        LedgerEntry ledgerF = new LedgerEntry(
+                result.getId(), 
+                result.getTransferNo(), 
+                fromAccount.getUserId(), 
+                EntryDirection.WITHDRAW, 
+                request.amount(), 
+                fromAccount.getBalance(), 
+                refType, 
+                request.idempotencyKey());
+
+        LedgerEntry ledgerT = new LedgerEntry(
+                result.getId(), 
+                result.getTransferNo(), 
+                toAccount.getUserId(), 
+                EntryDirection.DEPOSIT, 
+                request.amount(), 
+                toAccount.getBalance(), 
+                refType, 
+                request.idempotencyKey());
+        ledgerEntryRepository.save(ledgerF);
+        ledgerEntryRepository.save(ledgerT);
 
         return TransferResponse.of(result, false);
     }

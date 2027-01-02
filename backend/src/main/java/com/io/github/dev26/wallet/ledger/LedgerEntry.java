@@ -48,6 +48,7 @@ public class LedgerEntry {
     @Column(name = "ref_type", nullable = false, updatable = false, length = 30)
     private RefType refType;
 
+    // 來源單據編號。 組員模組端 = 組員傳入的單號； Transfer端 = 前端請求的冪等Key
     @Column(name = "ref_id", nullable = false, updatable = false, length = 64)
     private String refId;
 
