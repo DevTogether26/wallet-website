@@ -24,5 +24,19 @@ hs_err_pid*
 replay_pid*
 
 
-.env
+# 環境變數與敏感資訊
+.env*
+!.env.example
+.cookies.txt
+
+# 建置與打包產物 (Java / Node.js / Next.js)
+target/
+node_modules/
+.next/
+dist/
+
+# IDE 與作業系統設定
+.idea/
 .vscode/
+.DS_Store
+Thumbs.db
