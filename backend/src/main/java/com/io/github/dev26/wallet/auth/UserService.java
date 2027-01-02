@@ -7,13 +7,14 @@ import org.springframework.http.HttpStatus;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.io.github.dev26.wallet.auth.model.AppUser;
 import com.io.github.dev26.wallet.auth.model.RegisterRequest;
 import com.io.github.dev26.wallet.auth.model.UserResponse;
 
-import jakarta.transaction.Transactional;
+
 
 @Service
 public class UserService {
