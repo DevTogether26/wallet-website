@@ -23,23 +23,23 @@ import jakarta.validation.Valid;
 @RequestMapping("/api/accounts")
 public class AccountController {
 
-    private final AccountManagementService accountService;
+    private final AccountManagementService accountManagementService;
 
     public AccountController(AccountManagementService accountService) {
-        this.accountService = accountService;
+        this.accountManagementService = accountService;
     }
 
     /** GET /api/accounts：列出我的所有帳戶。 */
     @GetMapping
     public List<AccountResponse> list() {
-        return accountService.list(CurrentUser.id());
+        return accountManagementService.list(CurrentUser.id());
     }
 
     /** POST /api/accounts：開戶 */
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED) 
     public AccountResponse open(@Valid @RequestBody CreateAccountRequest request) {
-        return accountService.open(CurrentUser.id(), request.name());
+        return accountManagementService.open(CurrentUser.id(), request.name());
     }
 
     /** PATCH /api/accounts/{accountId}：修改帳戶名稱。 */
@@ -47,6 +47,6 @@ public class AccountController {
     public AccountResponse rename(
             @PathVariable Long accountId,
             @Valid @RequestBody AccountRequest.RenameAccount request) {
-        return accountService.rename(CurrentUser.id(), accountId, request.newName());   
+        return accountManagementService.rename(CurrentUser.id(), accountId, request.newName());   
    }
 }

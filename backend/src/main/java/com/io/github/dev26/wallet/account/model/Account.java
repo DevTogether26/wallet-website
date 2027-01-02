@@ -22,12 +22,12 @@ public class Account {
     private Long id;
 
     @Column(name = "user_id", nullable = false, updatable = false)
-    private  Long userId;
+    private Long userId;
 
     @Column(nullable = false, length = 50)
     private String name;
 
-    @Column(nullable = false, precision = 15, scale = 2) 
+    @Column(nullable = false, precision = 15, scale = 2)
     private BigDecimal balance;
 
     @Enumerated(EnumType.STRING)
@@ -40,15 +40,13 @@ public class Account {
     @Column(name = "account_type", nullable = false, updatable = false)
     private AccountType type;
 
-
-    @Column(name = "created_at", nullable = false, updatable = false) 
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    protected Account() {}
+    protected Account() {
+    }
 
-
-
-    // 開新帳戶。餘額固定從 0 開始，使用者無法指定。 
+    // 開新帳戶。餘額固定從 0 開始，使用者無法指定。
     public static Account open(Long userId, String name) {
         Account account = new Account();
         account.userId = userId;
@@ -63,6 +61,12 @@ public class Account {
     // 扣款與入帳直接算金額是小型模擬，實務上是提出扣款入帳請求給另一個金融系統。
     // 扣款
     public void withdraw(BigDecimal amount) {
+        if (amount == null || amount.signum() <= 0) {
+            throw new RuntimeException("金額必須大於 0");
+        }
+        if ((this.type != AccountType.SYSTEM) && this.balance.compareTo(amount) < 0) {
+            throw new RuntimeException("餘額不足，扣款失敗");
+        }
         this.balance = this.balance.subtract(amount);
     }
 
@@ -71,53 +75,36 @@ public class Account {
         this.balance = this.balance.add(amount);
     }
 
-
     public void setName(String name) {
         this.name = name;
     }
-    
 
     public Long getId() {
         return id;
     }
 
-
-
     public Long getUserId() {
         return userId;
     }
-
-
 
     public String getName() {
         return name;
     }
 
-
-
     public BigDecimal getBalance() {
         return balance;
     }
-
-
 
     public AccountStatus getStatus() {
         return status;
     }
 
-
-
     public AccountType getType() {
         return type;
     }
-
-
-
 
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-
-    
 }
