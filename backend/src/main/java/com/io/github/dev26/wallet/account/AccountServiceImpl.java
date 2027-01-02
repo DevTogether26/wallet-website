@@ -13,6 +13,8 @@ import com.io.github.dev26.wallet.account.model.ModuleTradeTypeD;
 import com.io.github.dev26.wallet.account.model.ModuleTradeTypeW;
 import com.io.github.dev26.wallet.auth.security.CurrentUser;
 import com.io.github.dev26.wallet.ledger.EntryDirection;
+import com.io.github.dev26.wallet.ledger.LedgerEntry;
+import com.io.github.dev26.wallet.ledger.LedgerEntryRepository;
 import com.io.github.dev26.wallet.ledger.RefType;
 import com.io.github.dev26.wallet.transfer.Transfer;
 import com.io.github.dev26.wallet.transfer.TransferRepository;
@@ -22,10 +24,13 @@ public class AccountServiceImpl implements AccountService {
 
     private final AccountRepository accountRepository;
     private final TransferRepository transferRepository;
+    private final LedgerEntryRepository ledgerEntryRepository;
 
-    public AccountServiceImpl(AccountRepository accountRepository, TransferRepository transferRepository) {
+    public AccountServiceImpl(AccountRepository accountRepository, TransferRepository transferRepository,
+            LedgerEntryRepository ledgerEntryRepository) {
         this.accountRepository = accountRepository;
         this.transferRepository = transferRepository;
+        this.ledgerEntryRepository = ledgerEntryRepository;
     }
 
     @Override
@@ -76,6 +81,28 @@ public class AccountServiceImpl implements AccountService {
 
         Transfer transfer = new Transfer(refId, fromAccount.getId(), toAccount.getId(), amount);
         transferRepository.save(transfer);
+
+        LedgerEntry ledgerF = new LedgerEntry(
+                transfer.getId(), 
+                transfer.getTransferNo(), 
+                fromAccount.getUserId(), 
+                EntryDirection.WITHDRAW, 
+                amount, 
+                fromAccount.getBalance(), 
+                refType, 
+                refId);
+
+        LedgerEntry ledgerT = new LedgerEntry(
+                transfer.getId(), 
+                transfer.getTransferNo(), 
+                toAccount.getUserId(), 
+                EntryDirection.DEPOSIT, 
+                amount, 
+                toAccount.getBalance(), 
+                refType, 
+                refId);
+        ledgerEntryRepository.save(ledgerF);
+        ledgerEntryRepository.save(ledgerT);
     }
 
 
